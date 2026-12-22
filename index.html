@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adam | Strategic Business Solutions Architect</title>
+  <style>
+    :root {
+      --bg: #090c14;
+      --surface: #111827;
+      --surface-alt: #182236;
+      --border: #26334d;
+      --text: #f3f6fc;
+      --muted: #9aa8c2;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --highlight: #10b981;
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    body {
+      max-width: 100%;
+      overflow-x: hidden;
+      padding-bottom: 48px;
+    }
+
+    /* Sticky Top Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 12, 20, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav {
+      display: flex;
+      gap: 14px;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover,
+    nav a:focus {
+      color: var(--accent);
+    }
+
+    /* Container */
+    main {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 44px 0 12px;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 1.55rem;
+      line-height: 1.25;
+      font-weight: 800;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    /* Hero Banner */
+    .hero {
+      padding-top: 36px;
+      padding-bottom: 24px;
+    }
+
+    .availability-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--highlight);
+      box-shadow: 0 0 8px var(--highlight);
+    }
+
+    .hero h1 {
+      font-size: 2.15rem;
+      line-height: 1.15;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #060913;
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.28);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .metric-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .metric-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent);
+      display: block;
+    }
+
+    .metric-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    /* About & Problem-Solving Frameworks */
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .about-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .framework-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .framework-item {
+      background: var(--surface-alt);
+      border-left: 3px solid var(--accent);
+      padding: 14px;
+      border-radius: 10px;
+    }
+
+    .framework-item h3 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .framework-item p {
+      font-size: 0.85rem;
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    /* Skills Section with Filter */
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #060913;
+      border-color: var(--accent);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .skill-card.hidden {
+      display: none;
+    }
+
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .skill-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .skill-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(129, 140, 248, 0.16);
+      color: #a5b4fc;
+    }
+
+    .tag-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.8rem;
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    /* Featured Projects */
+    .projects-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .project-kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--highlight);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .project-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .project-summary {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .impact-box {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+
+    .impact-box strong {
+      color: var(--accent);
+    }
+
+    .details-toggle {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .project-details {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .project-details.open {
+      display: block;
+    }
+
+    .project-details ul {
+      padding-left: 18px;
+      margin-bottom: 12px;
+    }
+
+    .project-details li {
+      margin-bottom: 6px;
+    }
+
+    /* Contact Footer */
+    footer {
+      margin-top: 48px;
+      padding: 28px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      text-align: center;
+    }
+
+    footer h2 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    footer p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .copy-feedback {
+      font-size: 0.8rem;
+      color: var(--highlight);
+      min-height: 20px;
+      font-weight: 600;
+    }
+
+    .footer-meta {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    @media (min-width: 600px) {
+      .hero h1 {
+        font-size: 2.75rem;
+      }
+
+      .hero-actions,
+      .contact-actions {
+        flex-direction: row;
+      }
+
+      .hero-actions .btn,
+      .contact-actions .btn {
+        flex: 1;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">ADAM // ARCHITECT</div>
+    <nav aria-label="Primary Navigation">
+      <a href="#about">Frameworks</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="hero" id="top">
+      <div class="availability-pill">
+        <span class="dot" aria-hidden="true"></span>
+        Open to Principal &amp; Solutions Architect Roles
+      </div>
+      <h1>Turning Complex Enterprise Bottlenecks into <span>AI-Powered Revenue Engines.</span></h1>
+      <p>
+        I’m <strong>Adam</strong>, a Strategic Business Solutions Architect bridging executive commercial goals with resilient <strong>Java/SQL backends</strong>, <strong>applied AI integration</strong>, and <strong>high-velocity data analytics</strong>.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">Explore Featured Systems</a>
+        <a href="#contact" class="btn btn-secondary">Connect with Adam</a>
+      </div>
+
+      <div class="metrics-strip" aria-label="Career Highlights">
+        <div class="metric-box">
+          <span class="metric-value">42%</span>
+          <span class="metric-label">Avg. Ops Latency Cut</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-value">$14M+</span>
+          <span class="metric-label">Verified Cost &amp; Rev Impact</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-value">99.98%</span>
+          <span class="metric-label">Core System Uptime</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Problem-Solving Frameworks -->
+    <section id="about">
+      <span class="section-label">About &amp; Methodology</span>
+      <h2>Architecture Built on Decision Frameworks, Not Guesswork</h2>
+      <div class="about-card">
+        <p>
+          Technology fails when engineered in isolation from unit economics. I partner with C-suite stakeholders and engineering squads to dissect ambiguous operational problems, quantify ROI before writing code, and ship fault-tolerant platforms that scale cleanly.
+        </p>
+
+        <div class="framework-list">
+          <div class="framework-item">
+            <h3>1. Value-First Bottleneck Triage</h3>
+            <p>Map end-to-end business workflows to isolate the top 20% constraint driving 80% of margin leakage or cycle delay before selecting tooling.</p>
+          </div>
+          <div class="framework-item">
+            <h3>2. Deterministic Core + Probabilistic AI Edge</h3>
+            <p>Anchor mission-critical transactions in ACID-compliant Java/SQL architectures while layering governed LLM/ML inference where adaptive reasoning wins.</p>
+          </div>
+          <div class="framework-item">
+            <h3>3. Closed-Loop Telemetry &amp; Governance</h3>
+            <p>Instrument every service with real-time SQL analytics and automated drift guardrails so leadership tracks business KPIs from day one.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Technical & Strategic Skills -->
+    <section id="skills">
+      <span class="section-label">Capabilities</span>
+      <h2>Core Technical &amp; Strategic Stack</h2>
+
+      <div class="filter-tabs" role="tablist" aria-label="Skill categories">
+        <button class="tab-btn active" data-filter="all" role="tab" aria-selected="true">All Capabilities</button>
+        <button class="tab-btn" data-filter="ai" role="tab" aria-selected="false">AI &amp; Analytics</button>
+        <button class="tab-btn" data-filter="backend" role="tab" aria-selected="false">Java &amp; SQL</button>
+        <button class="tab-btn" data-filter="strategy" role="tab" aria-selected="false">Strategy</button>
+      </div>
+
+      <div class="skills-grid" id="skillsGrid">
+        <div class="skill-card" data-category="ai">
+          <div class="skill-header">
+            <span class="skill-title">Enterprise AI Integration</span>
+            <span class="skill-badge">AI / ML</span>
+          </div>
+          <div class="tag-wrap">
+            <span class="tag">RAG Pipelines</span>
+            <span class="tag">LLM Orchestration</span>
+            <span class="tag">Semantic Search</span>
+            <span class="tag">AI Guardrails &amp; Eval</span>
+            <span class="tag">Predictive Scoring</span>
+          </div>
+        </div>
+
+        <div class="skill-card" data-category="backend">
+          <div class="skill-header">
+            <span class="skill-title">Java &amp; Distributed Systems</span>
+            <span class="skill-badge">Backend</span>
+          </div>
+          <div class="tag-wrap">
+            <span class="tag">Java 21 / Spring Boot</span>
+            <span class="tag">Event-Driven Microservices</span>
+            <span class="tag">REST &amp; gRPC APIs</span>
+            <span class="tag">Kafka / Message Queues</span>
+            <span class="tag">High-Concurrency JVM</span>
+          </div>
+        </div>
+
+        <div class="skill-card" data-category="backend ai">
+          <div class="skill-header">
+            <span class="skill-title">SQL &amp; Data Analytics</span>
+            <span class="skill-badge">Data</span>
+          </div>
+          <div class="tag-wrap">
+            <span class="tag">PostgreSQL / Oracle / T-SQL</span>
+            <span class="tag">Query Tuning &amp; Indexing</span>
+            <span class="tag">Dimensional Modeling</span>
+            <span class="tag">ETL / ELT Pipelines</span>
+            <span class="tag">Executive BI Dashboards</span>
+          </div>
+        </div>
+
+        <div class="skill-card" data-category="strategy">
+          <div class="skill-header">
+            <span class="skill-title">Strategic Solution Design</span>
+            <span class="skill-badge">Leadership</span>
+          </div>
+          <div class="tag-wrap">
+            <span class="tag">ROI &amp; TCO Modeling</span>
+            <span class="tag">Legacy Modernization</span>
+            <span class="tag">Technical Roadmapping</span>
+            <span class="tag">Cross-Functional Alignment</span>
+            <span class="tag">Risk &amp; Compliance Design</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Featured Projects -->
+    <section id="projects">
+      <span class="section-label">Selected Work</span>
+      <h2>3 Featured Architecture Case Studies</h2>
+
+      <div class="projects-stack">
+        <!-- Project 1 -->
+        <article class="project-card">
+          <div class="project-top">
+            <div>
+              <span class="project-kicker">AI Integration + Java Backend</span>
+              <h3>AetherQuote: Autonomous Enterprise RFP &amp; Pricing Engine</h3>
+            </div>
+          </div>
+          <p class="project-summary">
+            Architected an AI-assisted underwriting and contract quoting platform integrating domain-tuned RAG over 120K historical bids with a deterministic Java/Spring rules engine.
+          </p>
+          <div class="impact-box">
+            <strong>Business Impact:</strong> Cut proposal turnaround from 6 days to 14 minutes while lifting win-rate margin accuracy by 18%.
+          </div>
+          <button class="details-toggle" type="button" aria-expanded="false">
+            <span>View Architecture Breakdown</span> <span>+</span>
+          </button>
+          <div class="project-details">
+            <ul>
+              <li><strong>Problem:</strong> Senior solution engineers spent 60% of capacity manually cross-referencing legacy SQL pricing tables and compliance PDFs.</li>
+              <li><strong>Solution:</strong> Built a Spring Boot orchestration layer pairing pgvector semantic retrieval with hard SQL margin guardrails to prevent AI pricing hallucinations.</li>
+              <li><strong>Stack:</strong> Java 21, Spring Boot, PostgreSQL + pgvector, Python Inference Workers, REST APIs.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card">
+          <div class="project-top">
+            <div>
+              <span class="project-kicker">High-Throughput SQL + Analytics</span>
+              <h3>PulseLedger: Real-Time Supply Chain Margin &amp; Anomaly Hub</h3>
+            </div>
+          </div>
+          <p class="project-summary">
+            Redesigned a fragmented multi-region ERP reporting database into a unified real-time SQL analytical warehouse with automated anomaly alerts for logistics directors.
+          </p>
+          <div class="impact-box">
+            <strong>Business Impact:</strong> Eliminated $4.6M in annual freight overbilling and reduced P95 executive query times from 48s to 320ms.
+          </div>
+          <button class="details-toggle" type="button" aria-expanded="false">
+            <span>View Architecture Breakdown</span> <span>+</span>
+          </button>
+          <div class="project-details">
+            <ul>
+              <li><strong>Problem:</strong> Batch nightly reports masked carrier SLA breaches and duplicate invoicing until month-end close.</li>
+              <li><strong>Solution:</strong> Engineered partitioned SQL star schemas, materialized views, and Java event consumers scoring invoice variance in real time.</li>
+              <li><strong>Stack:</strong> Java, Apache Kafka, PostgreSQL, Partitioned SQL Star Schema, Automated BI Layer.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card">
+          <div class="project-top">
+            <div>
+              <span class="project-kicker">Legacy Modernization + Predictive AI</span>
+              <h3>VanguardCore: Zero-Downtime FinTech Ledger &amp; Churn Radar</h3>
+            </div>
+          </div>
+          <p class="project-summary">
+            Led the strangler-fig migration of a monolithic billing core into modular Java microservices enriched with behavioral SQL cohort analytics to flag enterprise churn 60 days early.
+          </p>
+          <div class="impact-box">
+            <strong>Business Impact:</strong> Retained $6.2M in recurring B2B ARR and scaled peak transaction throughput by 4.5x without downtime.
+          </div>
+          <button class="details-toggle" type="button" aria-expanded="false">
+            <span>View Architecture Breakdown</span> <span>+</span>
+          </button>
+          <div class="project-details">
+            <ul>
+              <li><strong>Problem:</strong> Tightly coupled stored procedures stalled product releases and obscured early customer usage drop-offs.</li>
+              <li><strong>Solution:</strong> Decoupled domain APIs incrementally using dual-write reconciliation and deployed SQL feature stores feeding churn risk scores directly to CRM workflows.</li>
+              <li><strong>Stack:</strong> Java Spring Cloud, Oracle &amp; PostgreSQL, Event Sourcing, Predictive Cohort Analytics.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact Footer -->
+    <footer id="contact">
+      <span class="section-label">Next Step</span>
+      <h2>Ready to Architect Your Next Competitive Advantage?</h2>
+      <p>
+        Available for Strategic Solutions Architect, Principal Engineer, and AI Transformation leadership opportunities.
+      </p>
+      <div class="contact-actions">
+        <a href="mailto:adam.architect@example.com?subject=Solutions%20Architect%20Opportunity" class="btn btn-primary">Email Adam Directly</a>
+        <button type="button" class="btn btn-secondary" id="copyEmailBtn">Copy Email Address</button>
+      </div>
+      <div class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></div>
+      <div class="footer-meta">
+        <span>Adam &bull; Strategic Business Solutions Architect &bull; AI &bull; Java &bull; SQL &bull; Analytics</span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      // Skill category filtering
+      const tabs = document.querySelectorAll(".tab-btn");
+      const skillCards = document.querySelectorAll(".skill-card");
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          tabs.forEach((t) => {
+            t.classList.remove("active");
+            t.setAttribute("aria-selected", "false");
+          });
+          tab.classList.add("active");
+          tab.setAttribute("aria-selected", "true");
+
+          const filter = tab.getAttribute("data-filter");
+          skillCards.forEach((card) => {
+            const categories = card.getAttribute("data-category").split(" ");
+            if (filter === "all" || categories.includes(filter)) {
+              card.classList.remove("hidden");
+            } else {
+              card.classList.add("hidden");
+            }
+          });
+        });
+      });
+
+      // Expandable project architecture breakdowns
+      const toggles = document.querySelectorAll(".details-toggle");
+      toggles.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const details = btn.nextElementSibling;
+          const isOpen = details.classList.toggle("open");
+          btn.setAttribute("aria-expanded", String(isOpen));
+          btn.children[0].textContent = isOpen ? "Hide Architecture Breakdown" : "View Architecture Breakdown";
+          btn.children[1].textContent = isOpen ? "−" : "+";
+        });
+      });
+
+      // Offline-safe clipboard copy with fallback
+      const copyBtn = document.getElementById("copyEmailBtn");
+      const feedback = document.getElementById("copyFeedback");
+      const email = "adam.architect@example.com";
+
+      copyBtn.addEventListener("click", () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(() => {
+            feedback.textContent = "Copied: " + email;
+          }).catch(() => {
+            fallbackCopy(email);
+          });
+        } else {
+          fallbackCopy(email);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand("copy");
+          feedback.textContent = "Copied: " + text;
+        } catch (err) {
+          feedback.textContent = "Email: " + text;
+        }
+        document.body.removeChild(temp);
+      }
+    })();
+  </script>
+</body>
+</html>
